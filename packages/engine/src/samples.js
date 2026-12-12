@@ -30,7 +30,7 @@ export function walked(lon, lat, w, h, deg) {
   return ring;
 }
 
-export const GAGNOA = [-5.9512, 6.1318];
+export const GAGNOA = [-5.9000, 6.0700];
 export const MBALE = [34.1752, 1.0821];
 
 export function samplePlots() {

@@ -1,3 +1,5 @@
+> **Note, 12 December 2026.** This is the original v1.0 draft, kept as written. Since version 2, Plot Passport is entirely free and open source: the tiers proposed in section 24.2 are not used. The current format and rules are documented in the app, on the developers page.
+
 # Plot Passport: Product and Technical Specification
 
 | | |
