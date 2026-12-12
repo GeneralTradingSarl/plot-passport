@@ -1,0 +1,120 @@
+{
+  "valid-polygon": {
+    "errors": [],
+    "warnings": []
+  },
+  "valid-walked-polygon": {
+    "errors": [],
+    "warnings": []
+  },
+  "valid-point": {
+    "errors": [],
+    "warnings": []
+  },
+  "valid-multipolygon": {
+    "errors": [],
+    "warnings": []
+  },
+  "valid-multipoint": {
+    "errors": [],
+    "warnings": []
+  },
+  "invalid-open-ring": {
+    "errors": [
+      "open-ring"
+    ],
+    "warnings": []
+  },
+  "invalid-holes": {
+    "errors": [
+      "holes"
+    ],
+    "warnings": []
+  },
+  "invalid-self-intersection": {
+    "errors": [
+      "self-intersection"
+    ],
+    "warnings": []
+  },
+  "invalid-line": {
+    "errors": [
+      "line-geometry"
+    ],
+    "warnings": []
+  },
+  "invalid-geometry-type": {
+    "errors": [
+      "geometry-type"
+    ],
+    "warnings": []
+  },
+  "invalid-area-text": {
+    "errors": [
+      "area-type"
+    ],
+    "warnings": []
+  },
+  "invalid-point-over-4ha": {
+    "errors": [
+      "point-over-4ha"
+    ],
+    "warnings": []
+  },
+  "invalid-area-too-small": {
+    "errors": [
+      "area-too-small"
+    ],
+    "warnings": []
+  },
+  "invalid-out-of-range": {
+    "errors": [
+      "out-of-range"
+    ],
+    "warnings": []
+  },
+  "invalid-swapped": {
+    "errors": [],
+    "warnings": [
+      "outside-country"
+    ]
+  },
+  "invalid-duplicate-points": {
+    "errors": [
+      "duplicate-points"
+    ],
+    "warnings": []
+  },
+  "invalid-too-few-points": {
+    "errors": [
+      "too-few-points"
+    ],
+    "warnings": []
+  },
+  "invalid-degenerate": {
+    "errors": [
+      "degenerate"
+    ],
+    "warnings": []
+  },
+  "invalid-null-island": {
+    "errors": [
+      "null-island"
+    ],
+    "warnings": [
+      "outside-country"
+    ]
+  },
+  "invalid-bad-country": {
+    "errors": [
+      "bad-country"
+    ],
+    "warnings": []
+  },
+  "invalid-utm": {
+    "errors": [
+      "projected-coordinates"
+    ],
+    "warnings": []
+  }
+}

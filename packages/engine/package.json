@@ -1,0 +1,45 @@
+{
+  "name": "@plot-passport/engine",
+  "version": "2.0.0",
+  "description": "Plot Passport engine: EUDR geolocation rules, repairs and export, signed plot histories (format v2), passports, QR payloads and key directories. Runs in browsers and Node.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./borders.json": "./data/borders.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "data",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "build:data": "node scripts/build-data.mjs"
+  },
+  "dependencies": {
+    "polygon-clipping": "^0.15.7"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "keywords": [
+    "eudr",
+    "deforestation",
+    "geojson",
+    "traceability",
+    "land-rights",
+    "offline-first",
+    "smallholder"
+  ]
+}

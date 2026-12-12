@@ -1,0 +1,11 @@
+{
+  "name": "@plot-passport/cli",
+  "version": "2.0.0",
+  "description": "Check, repair, split and verify EUDR geolocation files and plot passports from the command line.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "plot-passport": "./bin/plot-passport.js" },
+  "scripts": { "test": "node --test \"test/**/*.test.js\"" },
+  "dependencies": { "@plot-passport/engine": "2.0.0" },
+  "engines": { "node": ">=22.12" }
+}

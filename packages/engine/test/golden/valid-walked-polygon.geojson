@@ -1,0 +1,56 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "ProductionPlace": "Test plot",
+    "ProducerName": "Test producer",
+    "ProducerCountry": "CI"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.9512,
+       6.1318
+      ],
+      [
+       -5.950588,
+       6.131831
+      ],
+      [
+       -5.949856,
+       6.131988
+      ],
+      [
+       -5.949887,
+       6.132528
+      ],
+      [
+       -5.950008,
+       6.133056
+      ],
+      [
+       -5.950688,
+       6.133025
+      ],
+      [
+       -5.951351,
+       6.132869
+      ],
+      [
+       -5.951296,
+       6.132222
+      ],
+      [
+       -5.9512,
+       6.1318
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "ProductionPlace": "Test plot",
+    "ProducerName": "Test producer",
+    "ProducerCountry": "CI",
+    "Area": 2
+   },
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      -5.9512,
+      6.1318
+     ],
+     [
+      -5.9502,
+      6.1328000000000005
+     ]
+    ]
+   }
+  }
+ ]
+}

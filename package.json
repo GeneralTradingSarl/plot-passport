@@ -1,0 +1,23 @@
+{
+  "name": "plot-passport",
+  "private": true,
+  "version": "2.0.0",
+  "description": "A plot record the farmer holds: neighbour-confirmed boundaries, a signed tamper-evident history, and EU deforestation (EUDR) files that pass on the first try.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/engine",
+    "packages/cli",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "build": "npm run build -w apps/web",
+    "dev": "npm run dev -w apps/web",
+    "server": "npm start -w apps/server"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

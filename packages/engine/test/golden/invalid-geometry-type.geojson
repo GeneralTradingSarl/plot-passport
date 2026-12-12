@@ -1,0 +1,17 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "ProductionPlace": "Test plot",
+    "ProducerName": "Test producer",
+    "ProducerCountry": "CI"
+   },
+   "geometry": {
+    "type": "GeometryCollectionX",
+    "coordinates": []
+   }
+  }
+ ]
+}
