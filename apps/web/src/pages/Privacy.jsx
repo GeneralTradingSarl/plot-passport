@@ -6,7 +6,7 @@ import * as I from '../ui/icons.jsx';
 const CREDITS = [
   ['MapLibre GL JS', 'BSD-3-Clause', 'https://maplibre.org', () => L('Interactive maps.', 'Cartes interactives.')],
   ['OpenFreeMap', L('free public tiles', 'tuiles publiques gratuites'), 'https://openfreemap.org', () => L('Map tiles and the Liberty style.', 'Tuiles de carte et style Liberty.')],
-  ['OpenStreetMap', 'ODbL', 'https://www.openstreetmap.org/copyright', () => L('Map data © OpenStreetMap contributors.', 'Données cartographiques © contributeurs OpenStreetMap.')],
+  ['OpenStreetMap', 'ODbL', 'https://www.openstreetmap.org/copyright', () => L('Map data © OpenStreetMap contributors, also in the home page map near Soubré.', 'Données cartographiques © contributeurs OpenStreetMap, y compris la carte de l’accueil près de Soubré.')],
   ['OpenMapTiles', 'BSD-3-Clause / CC-BY 4.0', 'https://openmaptiles.org', () => L('Vector tile schema used by the map style.', 'Schéma de tuiles vectorielles utilisé par le style de carte.')],
   ['Natural Earth', L('public domain', 'domaine public'), 'https://www.naturalearthdata.com', () => L('Country borders used for the “outside the country” check, through world-atlas (ISC).', 'Frontières des pays pour le contrôle « hors du pays », via world-atlas (ISC).')],
   ['Preact', 'MIT', 'https://preactjs.com', () => L('User interface.', 'Interface.')],

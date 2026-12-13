@@ -1,62 +1,35 @@
-import { useMemo } from 'preact/hooks';
 import * as E from '@plot-passport/engine';
 import { L, useApp } from '../state.js';
 import { href } from '../router.js';
 import * as I from '../ui/icons.jsx';
+import heroMap from '../assets/hero-map.webp';
 
-/* A village of farm plots, drawn as a cadastral sketch: shared corners, irregular edges, one plot in focus. */
+/* A real map: OpenStreetMap data near Soubré (Côte d'Ivoire), forest, track and hamlet as mapped,
+ * with demo block A where the demo puts it and a cooperative's plots around it.
+ * Drawn by scripts/hero-map.py. */
 function HeroArt() {
-  const { cells, main } = useMemo(() => {
-    const rnd = (k) => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-    const cols = 6, rows = 7, x0 = -70, y0 = -60, dx = 140, dy = 128;
-    const v = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const edge = r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
-      const jx = edge ? 0 : (rnd(r * 17 + c) - 0.5) * 58, jy = edge ? 0 : (rnd(r * 31 + c * 7 + 3) - 0.5) * 50;
-      v.push([x0 + c * dx + r * 14 + jx, y0 + r * dy - c * 9 + jy]);
-    }
-    const at = (r, c) => v[r * cols + c];
-    const cells = [];
-    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols - 1; c++) {
-      const ring = [at(r, c), at(r, c + 1), at(r + 1, c + 1), at(r + 1, c)];
-      if (rnd(r * 5 + c * 11) > 0.62 && !(r === 2 && c === 2)) {
-        // Some fields are split along a diagonal, as inherited plots often are.
-        cells.push({ ring: [ring[0], ring[1], ring[2]], r, c, t: 0 }, { ring: [ring[0], ring[2], ring[3]], r, c, t: 1 });
-      } else cells.push({ ring, r, c, t: 0 });
-    }
-    const d = (ring) => 'M' + ring.map(q => q.map(n => n.toFixed(1)).join(',')).join('L') + 'Z';
-    return { cells: cells.map((x, k) => ({ ...x, k, d: d(x.ring) })), main: cells.map(x => ({ ...x, d: d(x.ring) })).find(x => x.r === 2 && x.c === 2) };
-  }, []);
-  const tints = ['#cfe3d7', '#b9d6c4', '#e6ddc8', '#d9e8de', '#c8dccd', '#ecdfca', '#d6e3c9'];
   return (
-    <div class="hero-art" aria-hidden="true">
-      <svg class="terrain" viewBox="0 0 600 620" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="rows" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 4.5h9" stroke="#1f5d45" stroke-opacity=".13" stroke-width="1.2" /></pattern>
-          <pattern id="rows2" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><circle cx="5.5" cy="5.5" r="1.3" fill="#1f5d45" fill-opacity=".16" /></pattern>
-        </defs>
-        {cells.map((x) => <g><path d={x.d} fill={tints[(x.k * 3 + x.r) % tints.length]} stroke="#1f5d45" stroke-opacity=".38" stroke-width="1.3" stroke-linejoin="round" /><path d={x.d} fill={x.k % 3 ? 'url(#rows)' : 'url(#rows2)'} /></g>)}
-        <path d="M-10 548 C 120 500, 210 590, 330 530 S 520 470, 620 500" fill="none" stroke="#2c5a86" stroke-opacity=".45" stroke-width="7" stroke-linecap="round" />
-        <path d="M120 -10 C 150 120, 110 260, 175 400 S 230 560, 210 640" fill="none" stroke="#a88a5a" stroke-opacity=".45" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" />
-        {main && <g>
-          <path d={main.d} fill="#1f5d45" fill-opacity=".22" stroke="#1f5d45" stroke-width="3.2" stroke-linejoin="round" />
-          {main.ring.map(q => <circle cx={q[0]} cy={q[1]} r="7" fill="#e07a4f" stroke="#fff" stroke-width="2.6" />)}
-        </g>}
-      </svg>
-      <div class="float-card" style="left:6%;top:6%;max-width:62%">
+    <figure class="hero-art">
+      <img class="hero-map" src={heroMap} width="1200" height="1224" fetchpriority="high" decoding="async"
+        alt={L('Map of cocoa plots next to a forest and a hamlet near Soubré, Côte d’Ivoire. One plot is outlined with the corners walked on the ground.', 'Carte de parcelles de cacao à côté d’une forêt et d’un hameau près de Soubré, en Côte d’Ivoire. Une parcelle est tracée avec les coins relevés sur le terrain.')} />
+      <div class="map-place" aria-hidden="true"><I.IconPin />Soubré, Côte d’Ivoire</div>
+      <div class="float-card fc-sign" style="left:6%;top:6%;max-width:62%" aria-hidden="true">
         <div class="row" style="gap:10px"><span class="chip ok"><span class="dot" />{L('Signature valid', 'Signature valide')}</span></div>
         <div style="margin-top:8px;font-weight:650">Zahia cocoa block A</div>
         <div class="mono tiny muted">PP-CI-7KQ4-M2XD · 1.95 ha</div>
       </div>
-      <div class="float-card" style="right:5%;top:63%">
+      <div class="float-card fc-cosign" style="right:5%;top:63%" aria-hidden="true">
         <div class="row" style="gap:8px"><I.IconUsers style="width:18px;height:18px;color:var(--brand)" /><b>{L('Neighbour co-signed', 'Voisin a co-signé')}</b></div>
         <div class="tiny muted">{L('East boundary · from their own phone', 'Limite est · depuis son propre téléphone')}</div>
       </div>
-      <div class="float-card" style="left:6%;bottom:6%">
+      <div class="float-card fc-file" style="left:6%;bottom:6%" aria-hidden="true">
         <div class="tiny muted">{L('EU geolocation file', 'Fichier de géolocalisation UE')}</div>
         <div class="row" style="gap:8px;margin-top:2px"><I.IconCheck style="width:18px;height:18px;color:var(--ok)" /><b>{L(`0 errors · ${E.RULES.length} rules`, `0 erreur · ${E.RULES.length} règles`)}</b></div>
       </div>
-    </div>
+      <figcaption class="map-credit">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -209,7 +182,7 @@ GeoJSON: 13 plot(s), 3.5 KB as an EU file,
 
 Between plots:
    ! Plots "Zahia cocoa block A" and "Zahia north cocoa"
-     overlap by about 1,718 m². …
+     overlap by about 1,717 m². …
 
 9/13 plots ready for the EU file; 4 error(s).`, `$ plot-passport check coop.geojson --lang fr
 GeoJSON: 13 parcelle(s), 3.5 KB au format UE,
@@ -225,7 +198,7 @@ GeoJSON: 13 parcelle(s), 3.5 KB au format UE,
 
 Entre parcelles :
    ! Les parcelles « Zahia cocoa block A » et « Zahia north
-     cocoa » se chevauchent sur environ 1 718 m². …
+     cocoa » se chevauchent sur environ 1 717 m². …
 
 9/13 parcelles prêtes pour le fichier UE; 4 erreur(s).`)}</pre>
             </div>

@@ -18,6 +18,6 @@ export {
   SIG_ALG, hasWebCrypto, keyFingerprint, generateIdentity, identityFromJwk, signText, verifyText,
   deriveDataKey, encryptJSON, decryptJSON
 } from './crypto.js';
-export { samplePlots, sampleRegister, messyGeoJSON, rect, walked, GAGNOA, MBALE } from './samples.js';
+export { samplePlots, sampleRegister, messyGeoJSON, rect, walked, SOUBRE, MBALE } from './samples.js';
 
 export const ENGINE_VERSION = '2.0.0';

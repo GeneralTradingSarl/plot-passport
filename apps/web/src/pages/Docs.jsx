@@ -123,7 +123,7 @@ node packages/cli/bin/plot-passport.js rules --json`}</code></pre>
         <h2 id="server">{L('Sync server', 'Serveur de synchronisation')}</h2>
         <p>{L('Optional, self-hosted, one process and one SQLite file. Node 22.5 or later.', 'Facultatif, auto-hébergé, un processus et un fichier SQLite. Node 22.5 ou plus.')}</p>
         <pre><code>{`npm run server                       # http://localhost:8787
-node apps/server/src/admin.js create-org "Coop Gagnoa"
+node apps/server/src/admin.js create-org "Coop Zahia"
 node apps/server/src/admin.js token <org-id> "Agent phone 1" device
 docker build -t plot-passport-server apps/server`}</code></pre>
         <div class="table-wrap"><table class="t"><thead><tr><th></th><th>{L('Route', 'Route')}</th><th>{L('Token', 'Jeton')}</th><th></th></tr></thead><tbody>{ROUTES.map(([m, p, a, d]) => <tr><td class="mono small nowrap">{m}</td><td class="mono small">{p}</td><td class="small">{a}</td><td class="small">{d}</td></tr>)}</tbody></table></div>

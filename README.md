@@ -154,12 +154,14 @@ Issues and pull requests are welcome. Please keep:
 
 ## Credits
 
-Built by Ismael LADJOHOUNLOU, with Claude.
+Built by Ismael LADJOHOUNLOU.
 
 Maps: [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause), tiles by
 [OpenFreeMap](https://openfreemap.org) and [OpenMapTiles](https://openmaptiles.org), data
 © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Country
 borders from [Natural Earth](https://www.naturalearthdata.com) (public domain).
+The home page map is a picture drawn from the same tiles near Soubré, Côte d'Ivoire
+(`apps/web/scripts/hero-map.py`); forest, track and houses are real, the plots on it are invented.
 Code: [Preact](https://preactjs.com) (MIT), [polygon-clipping](https://github.com/mfogel/polygon-clipping) (MIT),
 [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT),
 [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0),

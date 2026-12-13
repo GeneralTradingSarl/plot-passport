@@ -168,7 +168,10 @@ export function signDirectory(dir: any, identity: Identity, issuedAt?: string): 
 export function verifyDirectory(doc: any): Promise<{ ok: boolean; keyId?: string; organisation?: any; problems: string[] }>;
 export function lookupKey(doc: any, keyId: string, signedAt?: string): { status: 'listed' | 'revoked' | 'revoked-later' | 'unknown'; holder?: string; organisation?: string; revokedAt?: string };
 
-export function samplePlots(): any[];
+/** Demo plots; `site` moves the cocoa plots to another [lon, lat] anchor. */
+export function samplePlots(site?: [number, number]): any[];
+export const SOUBRE: [number, number];
+export const MBALE: [number, number];
 export function sampleRegister(by?: string): Register;
 export function messyGeoJSON(): object;
 export const ENGINE_VERSION: string;

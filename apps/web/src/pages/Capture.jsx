@@ -269,7 +269,7 @@ function TypeIn({ st, save }) {
 function Simulated({ st, save }) {
   const geometry = useMemo(() => {
     const box = E.COUNTRY_BOXES[st.producer.country];
-    const c = box ? [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2] : E.GAGNOA;
+    const c = box ? [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2] : E.SOUBRE;
     const w = 80 + Math.random() * 120, h = 60 + Math.random() * 100;
     return { type: 'Polygon', coordinates: [E.walked(E.round6(c[0] + (Math.random() - 0.5) * 0.02), E.round6(c[1] + (Math.random() - 0.5) * 0.02), w, h, Math.random() * 40 - 20)] };
   }, []);

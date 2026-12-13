@@ -233,11 +233,12 @@ export function MapView({ features = [], track, onPick, me, tall, fallback, focu
         try {
           const b = E.bbox(first.geometry || first);
           if (b[0] === b[2] && b[1] === b[3]) Object.assign(view, { center: [b[0], b[1]], zoom: 17 });
-          else { delete view.center; delete view.zoom; view.bounds = [[b[0], b[1]], [b[2], b[3]]]; view.fitBoundsOptions = { padding: 48, maxZoom: 18 }; }
+          else { delete view.center; delete view.zoom; view.bounds = [[b[0], b[1]], [b[2], b[3]]]; view.fitBoundsOptions = { padding: framePad(box.current), maxZoom: 17.5 }; }
         } catch {}
       }
       const m = new maplibregl.Map({ container: box.current, style: STYLE, ...view, attributionControl: { compact: true }, cooperativeGestures: !onPick && !tall });
       map.current = m;
+      setLoaded(false);
       m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
       m.on('error', (e) => { if (!m.loaded() && e && e.error && /fetch|Failed|style/i.test(String(e.error.message || e.error))) setFailed(true); });
       // Draw our layers as soon as the style is ready, without waiting for every tile.
@@ -260,7 +261,7 @@ export function MapView({ features = [], track, onPick, me, tall, fallback, focu
   }, [failed]);
   useEffect(() => {
     const m = map.current;
-    if (!m || !loaded) return;
+    if (!m || !loaded || !m.getSource('plots')) return;
     m.getSource('plots').setData(data);
     const target = focus || data.features.find(f => f.properties.main) || data.features[0];
     // Re-frame only when the shape itself changes, so a re-render never undoes the user's panning.
@@ -269,7 +270,7 @@ export function MapView({ features = [], track, onPick, me, tall, fallback, focu
   }, [data, loaded]);
   useEffect(() => {
     const m = map.current;
-    if (!m || !loaded) return;
+    if (!m || !loaded || !m.getSource('track')) return;
     const feats = [];
     if (track && track.length) {
       if (track.length > 1) feats.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: track } });
@@ -297,11 +298,13 @@ export function MapView({ features = [], track, onPick, me, tall, fallback, focu
     </div>
   );
 }
+// Leave room around the plot so the forest, tracks and houses next to it show.
+const framePad = (el) => Math.max(40, Math.round(Math.min(el.clientWidth, el.clientHeight) * 0.2));
 function fit(m, geometry, animate = true) {
   try {
     const b = E.bbox(geometry);
     if (b[0] === b[2] && b[1] === b[3]) m.jumpTo({ center: [b[0], b[1]], zoom: 17 });
-    else m.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 48, maxZoom: 18, animate });
+    else m.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: framePad(m.getContainer()), maxZoom: 17.5, animate });
   } catch {}
 }
 

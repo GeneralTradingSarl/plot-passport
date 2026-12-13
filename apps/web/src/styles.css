@@ -227,7 +227,13 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.5; }
 @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
 .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 .hero-art { position: relative; aspect-ratio: 1 / 1.02; border-radius: var(--r-4); background: radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--brand) 22%, var(--paper)) 0%, var(--paper-2) 60%); border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow-2); }
-.hero-art svg.terrain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-art { margin: 0; }
+.hero-art .hero-map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.map-place { position: absolute; right: 4%; top: 5%; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: #26332c; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.map-place svg { width: 14px; height: 14px; color: #e07a4f; }
+.map-credit { position: absolute; right: 0; bottom: 0; padding: 3px 8px; font-size: 0.66rem; color: #4a524c; background: rgba(255, 255, 255, 0.72); border-top-left-radius: 8px; }
+.map-credit a { color: inherit; text-decoration: none; }
+.map-credit a:hover { text-decoration: underline; }
 .float-card { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-2); box-shadow: var(--shadow-2); padding: 12px 14px; font-size: 0.82rem; }
 .trust-row { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; color: var(--ink-3); font-size: 0.88rem; }
 .trust-row span { display: inline-flex; align-items: center; gap: 8px; }
@@ -469,4 +475,12 @@ details.more[open] summary { margin-bottom: 10px; }
   .topbar .brand b { display: none; }
   .topbar-in { gap: 8px; }
   .btn { white-space: normal; max-width: 100%; text-align: center; padding-top: 8px; padding-bottom: 8px; }
+}
+@media (max-width: 560px) {
+  .map-place { display: none; }
+  .hero-art .float-card { font-size: 0.74rem; padding: 9px 11px; }
+  .hero-art .fc-sign { max-width: none !important; }
+  .hero-art .fc-sign .mono { white-space: nowrap; }
+  .hero-art .fc-cosign { top: auto !important; bottom: 24%; }
+  .hero-art .fc-cosign .tiny { display: none; }
 }
