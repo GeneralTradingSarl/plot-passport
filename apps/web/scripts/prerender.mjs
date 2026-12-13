@@ -1,7 +1,7 @@
 // After `vite build`: writes every public page in both languages as its own HTML file,
 // with its title, description, share tags and structured data, plus 404.html and sitemap.xml.
 // Run by `npm run build`; needs the server build made by `vite build --ssr src/prerender.jsx`.
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -46,5 +46,11 @@ const urls = LANGS.flatMap(lang => PAGES.map(path => [
 ].join('\n')));
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 
+// Every file the service worker stores must exist, or the browser refuses the whole offline copy.
+const base = (template.match(/src="([^"]*)assets\//) || [, '/'])[1];
+const listed = JSON.parse(readFileSync(join(dist, 'sw.js'), 'utf8').match(/const FILES = (\[[^\]]*\])/)[1]);
+const missing = listed.filter(u => !existsSync(join(dist, u.slice(base.length), u.endsWith('/') ? 'index.html' : '')));
+if (missing.length) throw new Error('sw.js lists files that are not in dist: ' + missing.join(', '));
+
 rmSync(ssrDir, { recursive: true, force: true });
-console.log(`prerender: ${count} pages, 404.html and sitemap.xml written`);
+console.log(`prerender: ${count} pages, 404.html and sitemap.xml written; ${listed.length} offline files checked`);

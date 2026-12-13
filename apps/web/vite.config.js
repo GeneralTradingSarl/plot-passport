@@ -13,6 +13,8 @@ function serviceWorker() {
   return {
     name: 'plot-passport-sw',
     apply: (_, env) => env.command === 'build' && !env.isSsrBuild,
+    // After Vite's own steps, which drop the JavaScript stubs of style-only chunks from the bundle.
+    enforce: 'post',
     configResolved(c) { base = c.base; },
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter(f => !f.endsWith('.map'));
