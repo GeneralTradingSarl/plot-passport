@@ -348,7 +348,7 @@ export function download(name, data, type = 'application/json') {
 export const PUBLIC_URL = 'https://generaltradingsarl.github.io/plot-passport/';
 export function appUrl() {
   const local = /^(localhost|127\.|\[::1\]|192\.168\.|10\.)/.test(location.hostname);
-  return local ? PUBLIC_URL : location.origin + location.pathname;
+  return local ? PUBLIC_URL : location.origin + (import.meta.env.BASE_URL || '/');
 }
 const COMMODITIES = { cattle: ['Cattle', 'Bovins'], cocoa: ['Cocoa', 'Cacao'], coffee: ['Coffee', 'Café'], 'oil palm': ['Oil palm', 'Palmier à huile'], rubber: ['Rubber', 'Caoutchouc'], soya: ['Soya', 'Soja'], wood: ['Wood', 'Bois'] };
 export const commodityLabel = (c) => (COMMODITIES[c] ? COMMODITIES[c][state.lang === 'fr' ? 1 : 0] : c || '');

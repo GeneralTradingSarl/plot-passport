@@ -17,8 +17,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).catch(() => caches.match(BASE)));
+    // Offline: the page asked for, as written at build time, or else the home page (the app lives there).
+    event.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true, ignoreVary: true }).then(hit => hit || caches.match(BASE, { ignoreVary: true }))));
     return;
   }
-  event.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+  // Files are named after their content, so a stored copy is always right, whatever the server's Vary header says.
+  event.respondWith(caches.match(req, { ignoreVary: true }).then(hit => hit || fetch(req)));
 });

@@ -4,16 +4,19 @@ import { readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
+// The public pages written by scripts/prerender.mjs, kept for offline use too.
+const PAGES = ['', 'check/', 'verify/', 'docs/', 'privacy/'];
+
 // Writes sw.js after the build with the list of every file to keep for offline use.
 function serviceWorker() {
   let base = '/';
   return {
     name: 'plot-passport-sw',
-    apply: 'build',
+    apply: (_, env) => env.command === 'build' && !env.isSsrBuild,
     configResolved(c) { base = c.base; },
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter(f => !f.endsWith('.map'));
-      const extra = ['', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+      const extra = [...PAGES, ...PAGES.map(p => 'fr/' + p), 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
       const list = [...new Set(extra.concat(files))].map(f => base + f);
       const version = pkg.version + '-' + Date.now().toString(36);
       const source = readFileSync(new URL('./src/sw.js', import.meta.url), 'utf8')

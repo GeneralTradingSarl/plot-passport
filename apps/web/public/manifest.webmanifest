@@ -18,7 +18,7 @@
   ],
   "shortcuts": [
     { "name": "New plot", "url": "./#/app/new" },
-    { "name": "Check an EUDR file", "url": "./#/check" },
-    { "name": "Verify a passport", "url": "./#/verify" }
+    { "name": "Check an EUDR file", "url": "./check/" },
+    { "name": "Verify a passport", "url": "./verify/" }
   ]
 }

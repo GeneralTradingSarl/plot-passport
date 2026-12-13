@@ -78,6 +78,12 @@ npm test           # engine, command line and server tests
 npm run build      # static site in apps/web/dist
 ```
 
+The build also writes each public page (home, file checker, verify, developers, privacy) as its
+own HTML file in English and French, with share tags, structured data and `sitemap.xml`, so search
+engines and link previews read them without running code. The app itself, and the links carried by
+QR codes, stay after a `#`: nothing in them is ever sent to a server. To publish a fork elsewhere,
+set `BASE_PATH` and `VITE_SITE_URL` when you build.
+
 In the app, **Try it with demo data** loads a cooperative register with real mistakes, a
 dispute and a neighbour co-signature, so every screen has something to show.
 

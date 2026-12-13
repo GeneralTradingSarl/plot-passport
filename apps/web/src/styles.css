@@ -484,3 +484,8 @@ details.more[open] summary { margin-bottom: 10px; }
   .hero-art .fc-cosign { top: auto !important; bottom: 24%; }
   .hero-art .fc-cosign .tiny { display: none; }
 }
+
+/* The app and QR links start on an empty screen, not on the page written in the HTML. */
+.boot-app #app { visibility: hidden; }
+/* Sections reached by a link land below the sticky top bar. */
+[id] { scroll-margin-top: calc(var(--nav-h) + 20px); }

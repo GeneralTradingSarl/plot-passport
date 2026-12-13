@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import * as E from '@plot-passport/engine';
 import { L, useApp, setLang, setTheme, updateIdentityMeta, askPersistence, erase, saveSync, mergeFile, replacePeople, wipeEverything, download, fmtDateTime, state } from '../state.js';
 import { Modal, FileDrop, toast } from '../ui/kit.jsx';
+import { href } from '../router.js';
 import { importFiles } from './Plots.jsx';
 import * as I from '../ui/icons.jsx';
 
@@ -76,7 +77,7 @@ function WipeModal({ onClose }) {
   const [t, setT] = useState('');
   const word = L('DELETE', 'SUPPRIMER');
   return (
-    <Modal title={L('Delete everything?', 'Tout supprimer ?')} onClose={onClose} footer={<><button class="btn" onClick={onClose}>{L('Cancel', 'Annuler')}</button><button class="btn danger solid" disabled={t !== word} onClick={async () => { await wipeEverything(); location.hash = '#/'; }}>{L('Delete', 'Supprimer')}</button></>}>
+    <Modal title={L('Delete everything?', 'Tout supprimer ?')} onClose={onClose} footer={<><button class="btn" onClick={onClose}>{L('Cancel', 'Annuler')}</button><button class="btn danger solid" disabled={t !== word} onClick={async () => { await wipeEverything(); location.href = href(''); }}>{L('Delete', 'Supprimer')}</button></>}>
       <div class="stack"><p>{L('This cannot be undone. Type', 'C’est irréversible. Tapez')} <b>{word}</b> {L('to confirm.', 'pour confirmer.')}</p><input class="input" value={t} onInput={(e) => setT(e.target.value)} /></div>
     </Modal>
   );

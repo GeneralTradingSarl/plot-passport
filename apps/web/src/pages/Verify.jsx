@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import * as E from '@plot-passport/engine';
 import { L, useApp, area, countryName, commodityLabel, fmtDate, fmtDateTime, describe, saveTrusted, state, findPlot } from '../state.js';
-import { href } from '../router.js';
+import { href, go } from '../router.js';
 import { FileDrop, IssueList, MapView, ScanButton, toast, PlotShape } from '../ui/kit.jsx';
 import * as I from '../ui/icons.jsx';
 
@@ -67,8 +67,8 @@ export default function Verify({ route }) {
           {(state.trusted || []).length > 0 && <p class="small muted">{L('Trusted key directories:', 'Annuaires de clés de confiance :')} {state.trusted.map(d => d.organisation.name).join(', ')}</p>}
         </div>
       )}
-      {result && result.kind === 'file' && <FileResult v={result.v} dir={result.dir} onReset={() => { setResult(null); history.replaceState(null, '', '#/verify'); }} />}
-      {result && result.kind === 'qr' && <QrResult r={result.r} dir={result.dir} onReset={() => { setResult(null); history.replaceState(null, '', '#/verify'); }} />}
+      {result && result.kind === 'file' && <FileResult v={result.v} dir={result.dir} onReset={() => { setResult(null); go('verify', { replace: true }); }} />}
+      {result && result.kind === 'qr' && <QrResult r={result.r} dir={result.dir} onReset={() => { setResult(null); go('verify', { replace: true }); }} />}
     </div>
   );
 }

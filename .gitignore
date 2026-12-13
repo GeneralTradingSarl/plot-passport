@@ -10,3 +10,4 @@ apps/server/data/
 playwright-report/
 test-results/
 legacy/v1.0.1-demo.html
+.ssr/

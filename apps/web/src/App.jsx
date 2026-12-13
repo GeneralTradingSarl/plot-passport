@@ -1,10 +1,20 @@
-import { lazy, Suspense } from 'preact/compat';
+import { Suspense } from 'preact/compat';
 import { useEffect, useState } from 'preact/hooks';
-import { useApp, L, setLang, setTheme, createIdentity, loadDemo, batchIssues, view } from './state.js';
-import { useRoute, href, go } from './router.js';
+import { useApp, L, setTheme, createIdentity, loadDemo, batchIssues, view } from './state.js';
+import { useRoute, href, go, switchLang, PAGES } from './router.js';
+import { applyHead } from './seo.js';
 import { Toasts, toast } from './ui/kit.jsx';
 import * as I from './ui/icons.jsx';
 
+/* Pages load when first shown. `load` lets the start-up fetch the page already written in the
+ * HTML before drawing it, so it never blinks through a loading state. */
+function lazy(loader) {
+  let C = null, err = null, p = null;
+  const load = () => p || (p = loader().then(m => { C = m.default; }, e => { err = e; }));
+  function Page(props) { if (err) throw err; if (C) return <C {...props} />; throw load(); }
+  Page.load = load;
+  return Page;
+}
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Check = lazy(() => import('./pages/Check.jsx'));
 const Verify = lazy(() => import('./pages/Verify.jsx'));
@@ -23,18 +33,34 @@ const Settings = lazy(() => import('./pages/Settings.jsx'));
 
 const Loading = () => <div class="container" style="padding:80px 20px"><div class="skeleton" style="height:28px;width:40%;margin-bottom:18px" /><div class="skeleton" style="height:180px" /></div>;
 
+const SITE_PAGES = { '': Home, check: Check, verify: Verify, cosign: Cosign, docs: Docs, privacy: Privacy };
+export function pageFor(route) {
+  const top = route.parts[0] || '';
+  if (route.hash) return top === 'app' ? null : SITE_PAGES[top] || Home;
+  return PAGES.includes(route.path) ? SITE_PAGES[route.path] : NotFound;
+}
+/** Fetches the code of the page in the address, so the first drawing is the finished page. */
+export const preload = (route) => { const P = pageFor(route); return P && P.load ? P.load() : Promise.resolve(); };
+
 export function App() {
   const s = useApp();
   const route = useRoute();
   const [top] = route.parts;
-  useEffect(() => { document.title = titleFor(top); }, [top, s.lang]);
-  let page;
-  if (top === 'app') page = <AppShell route={route} />;
-  else {
-    const Page = { check: Check, verify: Verify, cosign: Cosign, docs: Docs, privacy: Privacy }[top] || Home;
-    page = <SiteShell route={route}><Page route={route} /></SiteShell>;
-  }
+  useEffect(() => { if (route.hash) document.title = titleFor(top); else applyHead(route.path, s.lang); }, [route.path, route.hash, s.lang]);
+  const Page = pageFor(route);
+  const page = Page ? <SiteShell route={route}><Page route={route} /></SiteShell> : <AppShell route={route} />;
   return <><Suspense fallback={<Loading />}>{page}</Suspense><Toasts /></>;
+}
+
+export function NotFound() {
+  return (
+    <div class="container narrow section tight fade-in" style="min-height:50vh">
+      <p class="eyebrow">404</p>
+      <h1 class="display h-lg" style="margin:12px 0 14px">{L('This page does not exist.', 'Cette page n’existe pas.')}</h1>
+      <p class="lede">{L('The address may be mistyped, or the page has moved.', 'L’adresse est peut-être mal tapée, ou la page a changé de place.')}</p>
+      <div class="row wrap" style="margin-top:24px"><a class="btn primary" href={href('')}>{L('Home page', 'Accueil')}</a><a class="btn" href={href('check')}>{L('File checker', 'Vérificateur')}</a><a class="btn" href={href('app')}>{L('Open the app', 'Ouvrir l’appli')}</a></div>
+    </div>
+  );
 }
 
 function titleFor(top) {
@@ -48,18 +74,18 @@ export function LangTheme({ compact }) {
   return (
     <div class="row" style="gap:6px">
       <div class="seg" role="group" aria-label={L('Language', 'Langue')}>
-        <button aria-pressed={s.lang === 'en'} onClick={() => setLang('en')}>EN</button>
-        <button aria-pressed={s.lang === 'fr'} onClick={() => setLang('fr')}>FR</button>
+        <button aria-pressed={s.lang === 'en'} onClick={() => switchLang('en')}>EN</button>
+        <button aria-pressed={s.lang === 'fr'} onClick={() => switchLang('fr')}>FR</button>
       </div>
       {!compact && <button class="btn ghost icon sm" aria-label={L('Switch theme', 'Changer de thème')} onClick={() => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')}>
-        {document.documentElement.dataset.theme === 'dark' ? <I.IconSun /> : <I.IconMoon />}
+        {typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? <I.IconSun /> : <I.IconMoon />}
       </button>}
     </div>
   );
 }
 
-function SiteShell({ route, children }) {
-  const [top] = route.parts;
+export function SiteShell({ route, children }) {
+  const top = route.hash ? route.parts[0] : route.path;
   const link = (path, label) => <a href={href(path)} aria-current={(top || '') === path ? 'page' : undefined}>{label}</a>;
   return (
     <div class="site">
@@ -101,13 +127,13 @@ export function Footer() {
         <div><h4>{L('Open source', 'Code ouvert')}</h4><ul>
           <li><a href="https://github.com/GeneralTradingSarl/plot-passport">GitHub</a></li>
           <li><a href={href('docs')}>{L('Format and API', 'Format et API')}</a></li>
-          <li><a href={href('docs') + '?s=cli'}>{L('Command line', 'Ligne de commande')}</a></li>
-          <li><a href={href('docs') + '?s=server'}>{L('Self-hosted server', 'Serveur auto-hébergé')}</a></li>
+          <li><a href={href('docs#cli')}>{L('Command line', 'Ligne de commande')}</a></li>
+          <li><a href={href('docs#server')}>{L('Self-hosted server', 'Serveur auto-hébergé')}</a></li>
         </ul></div>
         <div><h4>{L('Trust', 'Confiance')}</h4><ul>
           <li><a href={href('privacy')}>{L('Privacy and security', 'Confidentialité et sécurité')}</a></li>
-          <li><a href={href('docs') + '?s=rules'}>{L('Every rule we check', 'Toutes les règles vérifiées')}</a></li>
-          <li><a href={href('privacy') + '?s=credits'}>{L('Credits and licences', 'Crédits et licences')}</a></li>
+          <li><a href={href('docs#rules')}>{L('Every rule we check', 'Toutes les règles vérifiées')}</a></li>
+          <li><a href={href('privacy#credits')}>{L('Credits and licences', 'Crédits et licences')}</a></li>
         </ul></div>
       </div>
       <div class="container tiny" style="margin-top:28px">
